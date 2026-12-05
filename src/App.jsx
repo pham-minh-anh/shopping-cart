@@ -1,9 +1,11 @@
-import { Outlet } from "react-router";
+import { useState } from "react";
+import { Outlet, createContext } from "react-router";
 
 export default function App() {
+  const [cart, setCart] = useState([]);
   return (
     <>
-      <Outlet />
+      <Outlet context={{ cart, setCart }} />
     </>
   );
 }

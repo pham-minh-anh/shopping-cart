@@ -1,7 +1,8 @@
-import { Link } from "react-router";
+import { Link, useOutletContext } from "react-router";
 import CartItem from "../components/CartItem";
 
 export default function Cart() {
+  const { cart, setCart } = useOutletContext();
   return (
     <>
       <h1>This is the shopping cart</h1>
