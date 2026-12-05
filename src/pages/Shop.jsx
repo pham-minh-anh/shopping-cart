@@ -39,13 +39,22 @@ export default function Shop() {
       newCart.push(newItem);
     }
     setCart(newCart);
-    console.log(newCart);
+    form.elements.quantity.value = 0;
   }
 
+  let length = cart.reduce(
+    (acummulator, item) => acummulator + item.quantity,
+    0,
+  );
   return (
     <>
       <h1>Shop your favorite chrismas items</h1>
-      <Link to="/cart">Click here to go to cart</Link>
+      <Link to="/cart">
+        Click here to go to cart{" "}
+        <span>
+          ({length} {length === 1 ? "item" : "items"})
+        </span>
+      </Link>
       <Link to="/">Click here to return to Home page</Link>
       {items.map((item) => {
         return (
