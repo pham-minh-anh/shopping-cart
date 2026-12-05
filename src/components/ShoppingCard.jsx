@@ -5,6 +5,7 @@ export default function ShoppingCard({
   category,
   image,
 }) {
+  function handleAddToCart() {}
   return (
     <div>
       <img src={image} />
@@ -14,7 +15,7 @@ export default function ShoppingCard({
       <p>{category}</p>
       <form>
         <input type="number" />
-        <button>Add to cart</button>
+        <button onClick={handleAddToCart}>Add to cart</button>
       </form>
     </div>
   );
