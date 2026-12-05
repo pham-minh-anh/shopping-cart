@@ -4,8 +4,9 @@ export default function ShoppingCard({
   description,
   category,
   image,
+  handle,
+  id,
 }) {
-  function handleAddToCart() {}
   return (
     <div>
       <img src={image} />
@@ -13,9 +14,9 @@ export default function ShoppingCard({
       <p>{price}</p>
       <p>{description}</p>
       <p>{category}</p>
-      <form>
-        <input type="number" />
-        <button onClick={handleAddToCart}>Add to cart</button>
+      <form onSubmit={handle} data-id={id}>
+        <input type="number" name="quantity" min={0} />
+        <button>Add to cart</button>
       </form>
     </div>
   );
