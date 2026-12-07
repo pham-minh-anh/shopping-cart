@@ -1,4 +1,5 @@
 import { useState } from "react";
+import styles from "../styles/CartItem.module.css";
 
 function CustomImput({ quantity }) {
   const [value, setValue] = useState(quantity);
@@ -20,8 +21,9 @@ export default function CartItem({
   image,
 }) {
   return (
-    <div>
-      <img src={image} />
+    <div className={styles.item}>
+      <div></div>
+      <img src={image} className={styles.image} />
       <h3>{title}</h3>
       <p>{price}</p>
       <CustomImput quantity={quantity} />

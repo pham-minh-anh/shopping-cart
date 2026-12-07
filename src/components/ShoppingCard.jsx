@@ -1,3 +1,5 @@
+import styles from "../styles/ShoppingCard.module.css";
+
 export default function ShoppingCard({
   title,
   price,
@@ -8,8 +10,8 @@ export default function ShoppingCard({
   id,
 }) {
   return (
-    <div>
-      <img src={image} />
+    <div className={styles.card}>
+      <img src={image} className={styles.image} />
       <h2>{title}</h2>
       <p>{price}</p>
       <p>{description}</p>
