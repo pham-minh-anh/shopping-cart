@@ -17,9 +17,11 @@ export default function CartItem({
   quantity,
   removeHandler,
   id,
+  image,
 }) {
   return (
     <div>
+      <img src={image} />
       <h3>{title}</h3>
       <p>{price}</p>
       <CustomImput quantity={quantity} />

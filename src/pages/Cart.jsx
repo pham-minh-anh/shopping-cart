@@ -20,10 +20,11 @@ export default function Cart() {
         <CartItem
           key={item.id}
           title={item.title}
-          price={item.price}
+          price={item.price * item.quantity}
           quantity={item.quantity}
           removeHandler={removeHandler}
           id={item.id}
+          image={item.image}
         />
       ))}
     </>

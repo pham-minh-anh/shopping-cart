@@ -1,29 +1,18 @@
 import ShoppingCard from "../components/ShoppingCard";
 import hero from "../assets/hero.png";
 import { Link, useOutletContext } from "react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Cart from "./Cart";
 
 export default function Shop() {
   const { cart, setCart } = useOutletContext();
-  const [items, setItems] = useState([
-    {
-      id: 0,
-      title: "string",
-      price: 0.1,
-      description: "string",
-      category: "string",
-      image: "http://example.com",
-    },
-    {
-      id: 2,
-      title: "Item 1",
-      price: 10,
-      description: "string",
-      category: "string",
-      image: "http://example.com",
-    },
-  ]);
+  const [items, setItems] = useState([]);
+
+  useEffect(() => {
+    fetch("https://fakestoreapi.com/products")
+      .then((response) => response.json())
+      .then((data) => setItems(data));
+  }, []);
 
   function handleAddToCart(event) {
     event.preventDefault();
